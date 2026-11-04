@@ -1,18 +1,18 @@
 - name: Check if Personnel directory exists
   ansible.builtin.file:
-    path: "{{ home }}/Personnel"
+    path: "{{ home }}/Projets/Personnel"
     state: directory
     mode: "0755"
 
 - name: Cloning dotfiles
   ansible.builtin.git:
     repo: https://github.com/maxocub/dotfiles.git
-    dest: "{{ home }}/Personnel/dotfiles"
+    dest: "{{ home }}/Projets/Personnel/dotfiles"
 
 - name: Stow dotfiles
   ansible.builtin.shell: ./dotfiles.sh
   args:
-    chdir: "{{ home }}/Personnel/dotfiles"
+    chdir: "{{ home }}/Projets/Personnel/dotfiles"
 
 - name: Clear fonts cache
   ansible.builtin.shell: fc-cache

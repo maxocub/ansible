@@ -1,16 +1,16 @@
 - name: Check if Personnel directory exists
   ansible.builtin.file:
-    path: "{{ home }}/Personnel"
+    path: "{{ home }}/Projets/Personnel"
     state: directory
     mode: "0755"
 
 - name: Cloning nvim-config
   ansible.builtin.git:
     repo: https://github.com/maxocub/nvim-config.git
-    dest: "{{ home }}/Personnel/nvim-config"
+    dest: "{{ home }}/Projets/Personnel/nvim-config"
 
 - name: Create a symbolic link in .config directory
   ansible.builtin.file:
-    src: "{{ home }}/Personnel/nvim-config/"
+    src: "{{ home }}/Projets/Personnel/nvim-config/"
     dest: "{{ home }}/.config/nvim"
     state: link
