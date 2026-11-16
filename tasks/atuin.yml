@@ -1,2 +1,5 @@
+- name: Download bash-preexec
+  ansible.builtin.shell: curl https://raw.githubusercontent.com/rcaloras/bash-preexec/master/bash-preexec.sh -o ~/.bash-preexec.sh
+
 - name: Install atuin
   ansible.builtin.shell: curl --proto '=https' --tlsv1.2 -LsSf https://setup.atuin.sh | sh
