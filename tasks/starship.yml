@@ -1,0 +1,2 @@
+- name: Install starship
+  ansible.builtin.shell: curl -sS https://starship.rs/install.sh | sh -s -- -y -b ~/.local/bin

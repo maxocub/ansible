@@ -2,9 +2,6 @@
   hosts: localhost
   become: true
   tasks:
-    - name: Add Starship copr
-      community.general.copr:
-        name: atim/starship
     - name: Add Lazygit copr
       community.general.copr:
         name: atim/lazygit
@@ -29,7 +26,6 @@
           - podman
           - postgresql
           - ripgrep
-          - starship
           - stow
           - thunderbird
           - tmux
@@ -55,5 +51,6 @@
         - tasks/uv.yml
         - tasks/dotfiles.yml
         - tasks/neovim.yml
+        - tasks/starship.yml
       loop_control:
         loop_var: task
