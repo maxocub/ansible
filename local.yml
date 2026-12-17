@@ -2,9 +2,6 @@
   hosts: localhost
   become: true
   tasks:
-    - name: Add Lazygit copr
-      community.general.copr:
-        name: atim/lazygit
     - name: Install packages from dnf
       ansible.builtin.dnf:
         name:
@@ -18,7 +15,6 @@
           - gimp
           - git
           - keepassxc
-          - lazygit
           - neovim
           - nodejs
           - openssh
@@ -50,6 +46,7 @@
         - tasks/nvm.yml
         - tasks/uv.yml
         - tasks/dotfiles.yml
+        - tasks/lazygit.yml
         - tasks/neovim.yml
         - tasks/starship.yml
       loop_control:
